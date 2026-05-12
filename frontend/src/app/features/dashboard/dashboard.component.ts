@@ -4,213 +4,317 @@ import { ApiService } from '../../core/services/api.service';
 @Component({
   selector: 'app-dashboard',
   template: `
-    <div class="dashboard-container">
-      <app-section-header 
-        [title]="'DASHBOARD.TITLE' | translate | async" 
-        [subtitle]="'DASHBOARD.SUBTITLE' | translate | async">
-        <button cta class="btn btn-primary">
-          <span class="material-symbols-outlined" style="margin-right: 8px;">add</span>
+    <div class="dashboard-wrapper">
+      <!-- Market Ticker -->
+      <div class="ticker-belt">
+        <div class="ticker-content">
+          <span class="ticker-item">BTC <span class="font-mono text-primary">$67,420</span> <span class="positive">▲2.3%</span></span>
+          <span class="ticker-item">ETH <span class="font-mono text-primary">$3,521</span> <span class="negative">▼0.8%</span></span>
+          <span class="ticker-item">SOL <span class="font-mono text-primary">$145</span> <span class="positive">▲5.2%</span></span>
+          <span class="ticker-item">BNB <span class="font-mono text-primary">$590</span> <span class="positive">▲1.1%</span></span>
+          <span class="ticker-item">XRP <span class="font-mono text-primary">$0.58</span> <span class="negative">▼2.4%</span></span>
+          <!-- Duplicate for animation loop -->
+          <span class="ticker-item">BTC <span class="font-mono text-primary">$67,420</span> <span class="positive">▲2.3%</span></span>
+          <span class="ticker-item">ETH <span class="font-mono text-primary">$3,521</span> <span class="negative">▼0.8%</span></span>
+          <span class="ticker-item">SOL <span class="font-mono text-primary">$145</span> <span class="positive">▲5.2%</span></span>
+        </div>
+      </div>
+
+      <header class="page-header">
+        <div>
+          <h2 class="page-title">Market Overview</h2>
+          <p class="text-muted">Real-time crypto intelligence and portfolio tracking.</p>
+        </div>
+        <button class="btn btn-primary">
+          <span class="material-symbols-outlined">add</span>
           Adicionar Ativo
         </button>
-      </app-section-header>
+      </header>
 
       <div class="stats-grid">
-        <app-stat-card label="Saldo Total" [value]="totalBalance | currency">
+        <app-stat-card label="Total Balance" [value]="totalBalance | currency">
           <app-price-badge badge [value]="totalChange24h"></app-price-badge>
         </app-stat-card>
         
-        <app-stat-card label="Lucro/Prejuízo Total" [value]="totalProfit | currency">
+        <app-stat-card label="Total Profit/Loss" [value]="totalProfit | currency">
           <app-price-badge badge [value]="profitPercentage"></app-price-badge>
         </app-stat-card>
 
-        <app-stat-card label="Ativo Mais Valorizado" [value]="topAsset?.name || '---'">
-          <app-coin-avatar *ngIf="topAsset" badge [src]="topAsset.icon" [symbol]="topAsset.symbol" [size]="24"></app-coin-avatar>
+        <app-stat-card label="Top Performer" [value]="topAsset?.name || '---'">
+          <div badge class="asset-performer" *ngIf="topAsset">
+             <app-coin-avatar [src]="topAsset.icon" [symbol]="topAsset.symbol" [size]="20"></app-coin-avatar>
+             <span class="positive">+12.5%</span>
+          </div>
         </app-stat-card>
 
-        <app-stat-card label="Alertas Ativos" [value]="activeAlertsCount.toString()" [subtext]="alertsSubtext"></app-stat-card>
+        <app-stat-card label="Active Alerts" [value]="activeAlertsCount.toString()" [subtext]="alertsSubtext"></app-stat-card>
       </div>
 
-      <div class="main-grid">
-        <div class="card assets-table-card">
+      <div class="dashboard-grid">
+        <!-- Main Assets Table -->
+        <div class="card table-card">
           <div class="card-header">
-            <h3>Principais Ativos</h3>
-            <a routerLink="/portfolio" class="text-accent">Ver todos</a>
+            <h3>Top Assets</h3>
+            <a routerLink="/portfolio" class="text-accent view-all">View All</a>
           </div>
           
-          <div *ngIf="isLoading" style="padding: 2rem; display: flex; flex-direction: column; gap: 1rem;">
-            <app-loading-skeleton height="40px"></app-loading-skeleton>
-            <app-loading-skeleton height="40px"></app-loading-skeleton>
-            <app-loading-skeleton height="40px"></app-loading-skeleton>
-          </div>
-
-          <table class="assets-table" *ngIf="!isLoading && topAssets.length > 0">
-            <thead>
-              <tr>
-                <th>Moeda</th>
-                <th>Preço</th>
-                <th>24h %</th>
-                <th>Saldo</th>
-                <th>Valor</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="let asset of topAssets">
-                <td>
-                  <div class="coin-info">
-                    <app-coin-avatar [src]="asset.icon" [symbol]="asset.symbol" [size]="40"></app-coin-avatar>
-                    <div>
-                      <div class="coin-name">{{ asset.name }}</div>
-                      <div class="coin-symbol text-muted">{{ asset.symbol }}</div>
+          <div class="table-container">
+            <table *ngIf="!isLoading && topAssets.length > 0">
+              <thead>
+                <tr>
+                  <th>Moeda</th>
+                  <th class="text-right">Preço</th>
+                  <th class="text-right">24h Change</th>
+                  <th class="text-right">Balance</th>
+                  <th class="text-right">Total Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let asset of topAssets">
+                  <td>
+                    <div class="coin-cell">
+                      <app-coin-avatar [src]="asset.icon" [symbol]="asset.symbol" [size]="32"></app-coin-avatar>
+                      <div class="coin-meta">
+                        <span class="coin-name">{{ asset.name }}</span>
+                        <span class="coin-symbol text-muted">{{ asset.symbol }}</span>
+                      </div>
                     </div>
-                  </div>
-                </td>
-                <td>{{ asset.price | currency }}</td>
-                <td><app-price-badge [value]="asset.change24h"></app-price-badge></td>
-                <td>{{ asset.balance }} {{ asset.symbol }}</td>
-                <td>{{ asset.totalValue | currency }}</td>
-              </tr>
-            </tbody>
-          </table>
+                  </td>
+                  <td class="text-right font-mono">{{ asset.price | currency }}</td>
+                  <td class="text-right"><app-price-badge [value]="asset.change24h"></app-price-badge></td>
+                  <td class="text-right font-mono">{{ asset.balance }} {{ asset.symbol }}</td>
+                  <td class="text-right font-mono font-bold">{{ asset.totalValue | currency }}</td>
+                </tr>
+              </tbody>
+            </table>
 
-          <app-empty-state *ngIf="!isLoading && topAssets.length === 0"
-            title="Nenhum ativo encontrado"
-            message="Comece a construir o seu portfólio agora."
-            actionLabel="Adicionar Ativo">
-          </app-empty-state>
+            <div *ngIf="isLoading" class="loading-state">
+              <app-loading-skeleton height="48px" marginBottom="8px" *ngFor="let i of [1,2,3,4,5]"></app-loading-skeleton>
+            </div>
+
+            <app-empty-state *ngIf="!isLoading && topAssets.length === 0"
+              title="Nenhum ativo encontrado"
+              message="Comece a construir o seu portfólio agora."
+              actionLabel="Adicionar Ativo">
+            </app-empty-state>
+          </div>
         </div>
 
-        <div class="side-content">
-          <div class="card alerts-preview-card">
+        <!-- Sidebar Content -->
+        <div class="dashboard-side">
+          <div class="card alerts-card">
             <div class="card-header">
-              <h3>Últimos Alertas</h3>
+              <h3>Recent Alerts</h3>
             </div>
             <div class="alerts-list">
               <div class="alert-item" *ngFor="let alert of recentAlerts">
-                <div class="alert-icon" [class.high]="alert.type === 'high'">
+                <div class="alert-indicator" [class.high]="alert.type === 'high'">
                   <span class="material-symbols-outlined">
                     {{ alert.type === 'high' ? 'trending_up' : 'trending_down' }}
                   </span>
                 </div>
-                <div class="alert-details">
-                  <div class="alert-title">{{ alert.title }}</div>
-                  <div class="alert-time text-muted">{{ alert.time }}</div>
+                <div class="alert-body">
+                  <span class="alert-title">{{ alert.title }}</span>
+                  <span class="alert-time">{{ alert.time }}</span>
                 </div>
               </div>
             </div>
-            <button routerLink="/alerts" class="btn btn-secondary w-full" style="margin-top: 1rem; width: 100%;">Ver Todos Alertas</button>
+            <button routerLink="/alerts" class="btn btn-secondary btn-full">See All Alerts</button>
           </div>
         </div>
       </div>
     </div>
   `,
   styles: [`
-    .dashboard-container {
+    .dashboard-wrapper {
       display: flex;
       flex-direction: column;
       gap: var(--space-xl);
     }
+
+    .ticker-belt {
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      margin: calc(var(--space-xl) * -1) calc(var(--space-xl) * -1) 0;
+      padding: 0.5rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker-content {
+      display: inline-block;
+      animation: ticker 30s linear infinite;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-right: 2rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .page-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: var(--space-md);
-    }
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1fr 320px;
       gap: var(--space-lg);
     }
-    @media (max-width: 1024px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-      }
+
+    .asset-performer {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 600;
     }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: var(--space-xl);
+    }
+
     .card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: var(--space-lg);
     }
+
     .card-header h3 {
       font-size: 1.125rem;
+      font-weight: 600;
       margin: 0;
     }
-    .assets-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-    .assets-table th {
-      text-align: left;
-      padding: var(--space-sm) var(--space-md);
-      color: var(--text-muted);
+
+    .view-all {
       font-size: 0.75rem;
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      border-bottom: 1px solid var(--border);
     }
-    .assets-table td {
-      padding: var(--space-md);
-      border-bottom: 1px solid var(--border);
-      vertical-align: middle;
+
+    .table-container {
+      margin: 0 calc(var(--space-md) * -1);
     }
-    .coin-info {
+
+    .coin-cell {
       display: flex;
       align-items: center;
-      gap: var(--space-md);
+      gap: 0.75rem;
     }
+
+    .coin-meta {
+      display: flex;
+      flex-direction: column;
+    }
+
     .coin-name {
       font-weight: 600;
-      font-size: 0.875rem;
+      color: var(--text-primary);
     }
+
     .coin-symbol {
       font-size: 0.75rem;
+      text-transform: uppercase;
     }
+
+    .text-right {
+      text-align: right;
+    }
+
+    .font-bold {
+      font-weight: 700;
+    }
+
+    /* Alerts List */
     .alerts-list {
       display: flex;
       flex-direction: column;
-      gap: var(--space-md);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
     }
+
     .alert-item {
       display: flex;
       align-items: center;
-      gap: var(--space-md);
-      padding: var(--space-sm);
+      gap: 0.75rem;
+      padding: 0.5rem;
       border-radius: var(--radius-md);
       transition: var(--transition-fast);
     }
+
     .alert-item:hover {
       background-color: var(--bg-subtle);
     }
-    .alert-icon {
-      width: 40px;
-      height: 40px;
+
+    .alert-indicator {
+      width: 32px;
+      height: 32px;
       border-radius: var(--radius-full);
+      background-color: var(--negative-bg);
+      color: var(--negative);
       display: flex;
       align-items: center;
       justify-content: center;
-      background-color: rgba(239, 68, 68, 0.1);
-      color: var(--negative);
     }
-    .alert-icon.high {
-      background-color: rgba(16, 185, 129, 0.1);
+
+    .alert-indicator.high {
+      background-color: var(--positive-bg);
       color: var(--positive);
     }
+
+    .alert-indicator .material-symbols-outlined {
+      font-size: 18px;
+    }
+
+    .alert-body {
+      display: flex;
+      flex-direction: column;
+    }
+
     .alert-title {
       font-size: 0.875rem;
       font-weight: 500;
+      color: var(--text-primary);
     }
+
     .alert-time {
       font-size: 0.75rem;
+      color: var(--text-muted);
     }
-    .w-full {
+
+    .btn-full {
       width: 100%;
     }
-    .btn-secondary {
-      background-color: var(--bg-subtle);
-      color: var(--text-primary);
-      border: 1px solid var(--border);
+
+    .loading-state {
+      padding: var(--space-md);
     }
-    .btn-secondary:hover {
-      background-color: var(--border);
+
+    @media (max-width: 1024px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
     }
   `]
 })

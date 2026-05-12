@@ -4,10 +4,15 @@ import { Component, Input } from '@angular/core';
   selector: 'app-stat-card',
   template: `
     <div class="card stat-card">
-      <span class="label text-muted">{{ label }}</span>
-      <div class="value-container">
-        <h3 class="value">{{ value }}</h3>
-        <ng-content select="[badge]"></ng-content>
+      <div class="stat-header">
+        <span class="label text-muted">{{ label }}</span>
+        <ng-content select="[icon]"></ng-content>
+      </div>
+      <div class="stat-content">
+        <h3 class="value font-mono">{{ value }}</h3>
+        <div class="badge-container">
+          <ng-content select="[badge]"></ng-content>
+        </div>
       </div>
       <p class="subtext text-muted" *ngIf="subtext">{{ subtext }}</p>
     </div>
@@ -16,24 +21,56 @@ import { Component, Input } from '@angular/core';
     .stat-card {
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
-    }
-    .label {
-      font-size: 0.875rem;
-      font-weight: 500;
-    }
-    .value-container {
-      display: flex;
-      align-items: baseline;
       gap: 0.75rem;
+      padding: var(--space-lg);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      transition: all var(--transition-normal);
     }
+
+    .stat-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .stat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .stat-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
     .value {
-      font-size: 1.5rem;
+      font-size: 1.75rem;
+      font-weight: 700;
       margin: 0;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
     }
+
+    .badge-container {
+      display: flex;
+      align-items: center;
+      margin-top: 0.25rem;
+    }
+
     .subtext {
       font-size: 0.75rem;
       margin: 0;
+      color: var(--text-muted);
     }
   `]
 })

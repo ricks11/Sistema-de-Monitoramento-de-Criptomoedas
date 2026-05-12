@@ -3,156 +3,298 @@ import { Component } from '@angular/core';
 @Component({
   selector: 'app-layout',
   template: `
-    <div class="layout-wrapper">
-      <header class="header">
-        <div class="container header-content">
-          <div class="logo-container">
-            <span class="material-symbols-outlined logo-icon">wallet</span>
-            <h1 class="app-name">Ricks Wallet</h1>
+    <div class="layout-container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="logo-box">
+            <span class="material-symbols-outlined logo-icon">monitoring</span>
           </div>
-          
-          <nav class="nav">
-            <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
-            <a routerLink="/portfolio" routerLinkActive="active">Portfólio</a>
-            <a routerLink="/favorites" routerLinkActive="active">Favoritos</a>
-            <a routerLink="/alerts" routerLinkActive="active">Alertas</a>
-          </nav>
+          <div class="brand">
+            <h1 class="app-name">CryptoMonitor</h1>
+            <span class="brand-tag">Fintech Intelligence</span>
+          </div>
+        </div>
 
-          <div class="actions">
-            <app-language-selector></app-language-selector>
-            <app-theme-toggle></app-theme-toggle>
-            <div class="user-profile">
+        <nav class="sidebar-nav">
+          <a routerLink="/dashboard" routerLinkActive="active" class="nav-item">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a routerLink="/portfolio" routerLinkActive="active" class="nav-item">
+            <span class="material-symbols-outlined">account_balance_wallet</span>
+            <span>Portfólio</span>
+          </a>
+          <a routerLink="/favorites" routerLinkActive="active" class="nav-item">
+            <span class="material-symbols-outlined">star</span>
+            <span>Favoritos</span>
+          </a>
+          <a routerLink="/alerts" routerLinkActive="active" class="nav-item">
+            <span class="material-symbols-outlined">notifications</span>
+            <span>Alertas</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="upgrade-btn">
+            <span class="material-symbols-outlined">bolt</span>
+            Upgrade Plan
+          </button>
+          
+          <div class="user-profile">
+            <div class="avatar">
               <span class="material-symbols-outlined">account_circle</span>
+            </div>
+            <div class="user-info">
+              <span class="user-name">User Profile</span>
+              <span class="user-email">user@cryptomonitor.com</span>
             </div>
           </div>
         </div>
-      </header>
+      </aside>
 
-      <main class="main-content">
-        <div class="container">
+      <!-- Main Content Area -->
+      <div class="main-wrapper">
+        <header class="top-bar">
+          <div class="search-container">
+            <span class="material-symbols-outlined search-icon">search</span>
+            <input type="text" placeholder="Search markets, coins, or wallets..." class="search-input">
+          </div>
+          
+          <div class="top-bar-actions">
+            <app-language-selector></app-language-selector>
+            <app-theme-toggle></app-theme-toggle>
+            <button class="btn btn-primary btn-sm">Connect Wallet</button>
+          </div>
+        </header>
+
+        <main class="content-area">
           <router-outlet></router-outlet>
-        </div>
-      </main>
-
-      <footer class="footer">
-        <div class="container footer-content">
-          <div class="footer-info">
-            <p>&copy; 2026 <strong>Ricks Wallet</strong>. Todos os direitos reservados.</p>
-            <p class="company-tag">Desenvolvido por <strong>Tavares Royale, Inc.</strong></p>
-          </div>
-          <div class="footer-links">
-            <a href="#">Privacidade</a>
-            <a href="#">Termos</a>
-            <a href="#">Suporte</a>
-          </div>
-        </div>
-      </footer>
+        </main>
+      </div>
     </div>
+    <app-toast-container></app-toast-container>
   `,
   styles: [`
-    .layout-wrapper {
+    .layout-container {
+      display: flex;
+      min-height: 100vh;
+      background-color: var(--bg-primary);
+    }
+
+    /* Sidebar Styling */
+    .sidebar {
+      width: var(--sidebar-width);
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      min-height: 100vh;
+      position: fixed;
+      height: 100vh;
+      z-index: 50;
     }
-    .header {
-      background-color: var(--bg-card);
-      border-bottom: 1px solid var(--border);
-      height: 64px;
+
+    .sidebar-header {
+      padding: var(--space-lg);
       display: flex;
       align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      gap: 0.75rem;
+      margin-bottom: var(--space-xl);
     }
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 var(--space-md);
-      width: 100%;
-    }
-    .header-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .logo-container {
+
+    .logo-box {
+      width: 40px;
+      height: 40px;
+      background-color: var(--accent-subtle);
+      border-radius: var(--radius-md);
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      justify-content: center;
     }
+
     .logo-icon {
       color: var(--accent);
-      font-size: 2rem;
+      font-size: 24px;
     }
+
     .app-name {
-      font-size: 1.25rem;
+      font-size: 1.125rem;
       font-weight: 700;
+      color: var(--text-primary);
       margin: 0;
-      background: linear-gradient(135deg, var(--accent), #818cf8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
     }
-    .nav {
+
+    .brand-tag {
+      font-size: 0.625rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 0 var(--space-md);
       display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem var(--space-md);
+      color: var(--text-secondary);
+      border-radius: var(--radius-md);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: var(--transition-fast);
+      border-left: 2px solid transparent;
+    }
+
+    .nav-item:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background-color: var(--bg-accent-subtle);
+      color: var(--accent);
+      border-left-color: var(--accent);
+    }
+
+    .sidebar-footer {
+      padding: var(--space-lg);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
       gap: var(--space-lg);
     }
-    .nav a {
-      color: var(--text-secondary);
-      font-weight: 500;
-      font-size: 0.875rem;
-    }
-    .nav a:hover, .nav a.active {
+
+    .upgrade-btn {
+      width: 100%;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
       color: var(--accent);
+      padding: 0.5rem;
+      border-radius: var(--radius-md);
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: var(--transition-fast);
     }
-    .actions {
+
+    .upgrade-btn:hover {
+      background-color: var(--bg-card);
+      border-color: var(--accent);
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.5rem;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+    }
+
+    .user-profile:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .avatar {
+      color: var(--text-muted);
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .user-name {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .user-email {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Main Content Wrapper */
+    .main-wrapper {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-bar {
+      height: var(--header-height);
+      background-color: var(--bg-primary);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--space-xl);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .search-container {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 20px;
+    }
+
+    .search-input {
+      width: 100%;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.625rem 0.75rem 0.625rem 2.5rem;
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      outline: none;
+      transition: var(--transition-fast);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      background-color: var(--bg-card);
+    }
+
+    .top-bar-actions {
       display: flex;
       align-items: center;
       gap: var(--space-md);
     }
-    .main-content {
-      flex: 1;
-      padding: var(--space-xl) 0;
+
+    .content-area {
+      padding: var(--space-xl);
+      max-width: 1600px;
+      width: 100%;
+      margin: 0 auto;
     }
-    .footer {
-      background-color: var(--bg-card);
-      border-top: 1px solid var(--border);
-      padding: var(--space-xl) 0;
-      margin-top: var(--space-xxl);
-    }
-    .footer-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .footer-info p {
-      margin: 0;
-      font-size: 0.875rem;
-      color: var(--text-secondary);
-    }
-    .company-tag {
-      margin-top: 0.25rem !important;
-      font-size: 0.75rem !important;
-      color: var(--text-muted) !important;
-    }
-    .footer-links {
-      display: flex;
-      gap: var(--space-lg);
-    }
-    .footer-links a {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-    }
-    .footer-links a:hover {
-      color: var(--accent);
-    }
-    .user-profile {
-      cursor: pointer;
-      color: var(--text-secondary);
-      transition: var(--transition-fast);
-    }
-    .user-profile:hover {
-      color: var(--accent);
+
+    .btn-sm {
+      padding: 0.5rem 1rem;
+      font-size: 0.75rem;
     }
   `]
 })

@@ -1,40 +1,54 @@
 :root {
-  /* Light Mode Palette */
-  --bg-primary: #FAFAFA;
-  --bg-card: #FFFFFF;
-  --bg-subtle: #F4F4F5;
-  --text-primary: #09090B;
-  --text-secondary: #71717A;
-  --text-muted: #A1A1AA;
-  --border: #E4E4E7;
-  --accent: #6366F1;
-  --accent-hover: #4F46E5;
+  /* Modern Fintech Palette - Dark Mode Defaults */
+  --bg-primary: #0D0E12;
+  --bg-sidebar: #12131A;
+  --bg-card: #1E1F26;
+  --bg-subtle: #1A1B22;
+  --bg-accent-subtle: rgba(189, 194, 255, 0.1);
+  
+  --text-primary: #E3E1EC;
+  --text-secondary: #C6C5D5;
+  --text-muted: #908F9E;
+  
+  --border: #33343C;
+  --border-subtle: rgba(69, 70, 83, 0.4);
+  
+  --accent: #BDC2FF;
+  --accent-hover: #D0D4FF;
+  --on-accent: #131E8C;
+  
   --positive: #10B981;
+  --positive-bg: rgba(16, 185, 129, 0.1);
   --negative: #EF4444;
+  --negative-bg: rgba(239, 68, 68, 0.1);
   --warning: #F59E0B;
   --info: #3B82F6;
 
-  /* Spacing */
-  --space-xs: 0.25rem;
-  --space-sm: 0.5rem;
-  --space-md: 1rem;
-  --space-lg: 1.5rem;
-  --space-xl: 2rem;
-  --space-xxl: 3rem;
+  /* Spacing - Scaled for data density */
+  --space-xs: 0.25rem;   /* 4px */
+  --space-sm: 0.5rem;    /* 8px */
+  --space-md: 1rem;      /* 16px */
+  --space-lg: 1.5rem;    /* 24px */
+  --space-xl: 2rem;      /* 32px */
+  --space-xxl: 3rem;     /* 48px */
 
   /* Border Radius */
-  --radius-sm: 0.125rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.75rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
   --radius-full: 9999px;
 
-  /* Shadows */
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  /* Shadows - Subtle for professional feel */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.5);
 
   /* Transitions */
   --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-normal: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Layout */
+  --sidebar-width: 260px;
+  --header-height: 72px;
 }
