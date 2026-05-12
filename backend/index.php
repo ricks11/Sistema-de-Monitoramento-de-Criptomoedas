@@ -27,12 +27,13 @@ $router->add('POST', '/api/login', 'AuthController@login');
 $router->add('POST', '/api/register', 'AuthController@register');
 
 // Crypto Routes
-$router->add('GET', '/api/crypto/list', 'CRyptoControllers@list');
-$router->add('GET', '/api/crypto/{id}', 'CRyptoControllers@show');
+$router->add('GET', '/api/crypto/list', 'CryptoController@list');
+$router->add('GET', '/api/crypto/{id}', 'CryptoController@show');
 
 // Portfolio Routes
 $router->add('GET', '/api/portfolio', 'PortfolioController@index');
 $router->add('POST', '/api/portfolio', 'PortfolioController@store');
+$router->add('GET', '/api/portfolio/export', 'PortfolioController@export');
 
 // Favorites Routes
 $router->add('GET', '/api/favorites', 'FavoritesController@index');

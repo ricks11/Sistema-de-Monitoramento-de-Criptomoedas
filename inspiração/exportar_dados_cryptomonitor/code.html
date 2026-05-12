@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Exportar Dados - CryptoMonitor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#1a1b22",
+                        "on-secondary-fixed-variant": "#454a00",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary": "#2f3300",
+                        "secondary-container": "#d7e404",
+                        "secondary": "#f5ff7d",
+                        "tertiary": "#f7bd3e",
+                        "surface": "#12131a",
+                        "surface-container-lowest": "#0d0e15",
+                        "secondary-fixed-dim": "#c3d000",
+                        "on-tertiary": "#402d00",
+                        "surface-tint": "#bdc2ff",
+                        "on-tertiary-fixed-variant": "#5d4200",
+                        "on-primary-container": "#101b8a",
+                        "surface-variant": "#33343c",
+                        "surface-container-high": "#292931",
+                        "tertiary-container": "#c08d00",
+                        "on-surface": "#e3e1ec",
+                        "inverse-on-surface": "#2f3038",
+                        "tertiary-fixed-dim": "#f7bd3e",
+                        "surface-dim": "#12131a",
+                        "on-primary-fixed-variant": "#2f3aa3",
+                        "on-primary": "#131e8c",
+                        "inverse-primary": "#4953bc",
+                        "on-tertiary-fixed": "#261900",
+                        "primary-fixed-dim": "#bdc2ff",
+                        "error": "#ffb4ab",
+                        "background": "#12131a",
+                        "on-surface-variant": "#c6c5d5",
+                        "on-error": "#690005",
+                        "on-tertiary-container": "#3e2b00",
+                        "on-primary-fixed": "#000767",
+                        "on-background": "#e3e1ec",
+                        "error-container": "#93000a",
+                        "tertiary-fixed": "#ffdea3",
+                        "surface-bright": "#383941",
+                        "primary": "#bdc2ff",
+                        "outline-variant": "#454653",
+                        "on-secondary-container": "#5d6400",
+                        "surface-container": "#1e1f26",
+                        "primary-fixed": "#e0e0ff",
+                        "primary-container": "#818cf8",
+                        "surface-container-highest": "#33343c",
+                        "outline": "#908f9e",
+                        "inverse-surface": "#e3e1ec",
+                        "secondary-fixed": "#dfed1a",
+                        "on-secondary-fixed": "#1b1d00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "xxl": "48px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "nav_width": "240px"
+                    },
+                    "fontFamily": {
+                        "data-table": ["Work Sans", "sans-serif"],
+                        "h2": ["Inter", "sans-serif"],
+                        "h1": ["Inter", "sans-serif"],
+                        "h3": ["Inter", "sans-serif"],
+                        "body-sm": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "data-table": ["14px", { "lineHeight": "1", "letterSpacing": "-0.01em", "fontWeight": "450" }],
+                        "h2": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "h1": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "h3": ["18px", { "lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }],
+                        "label": ["12px", { "lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-lg text-body-lg flex">
+<!-- SideNavBar -->
+<aside class="bg-surface border-r border-outline-variant w-nav_width h-screen fixed left-0 top-0 flex flex-col h-full py-lg px-md z-20">
+<div class="mb-lg px-2 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold">CM</div>
+<div>
+<h1 class="font-h3 text-h3 font-bold text-on-surface">CryptoMonitor</h1>
+<p class="font-label text-label text-on-surface-variant">Fintech Intelligence</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95 font-label text-label" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95 font-label text-label" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+                Portfolio
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95 font-label text-label" href="#">
+<span class="material-symbols-outlined" data-icon="star">star</span>
+                Favorites
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95 font-label text-label" href="#">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+                Alerts
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95 font-label text-label" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                Settings
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 bg-surface-container-high text-on-surface border-l-2 border-primary rounded-lg ml-2 cursor-pointer active:scale-95 font-label text-label" href="#">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+                Export
+            </a>
+</nav>
+<div class="mt-auto flex flex-col gap-3">
+<button class="w-full py-2 bg-primary text-on-primary rounded-lg font-label text-label hover:bg-primary-fixed transition-colors">
+                Upgrade Plan
+            </button>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-200 font-label text-label" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+                User Profile
+            </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-nav_width flex-1 flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-surface border-b border-outline-variant fixed top-0 left-nav_width right-0 h-16 flex items-center justify-between px-lg z-10 transition-all duration-150">
+<div class="flex items-center">
+<span class="hidden font-h3 text-h3 font-bold text-on-surface">CryptoMonitor</span>
+<div class="relative ml-4">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="bg-surface-container-low border border-outline-variant rounded-lg pl-9 pr-4 py-1.5 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none w-64" placeholder="Search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="dark_mode">dark_mode</span>
+</button>
+<button class="bg-primary text-on-primary px-4 py-1.5 rounded-lg font-label text-label hover:bg-primary-fixed transition-colors">
+                    Connect Wallet
+                </button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border border-outline-variant overflow-hidden">
+<img alt="User Profile Picture" class="w-full h-full object-cover" data-alt="A close-up portrait of a professional individual in a well-lit, modern office environment. The lighting is soft and flattering, creating a polished corporate aesthetic. The background is slightly blurred, focusing attention on the person. The overall tone is approachable yet professional, perfectly suited for a high-end fintech application user profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjE5ziG5RlSyQjS60PlBI2L7nZR17LyG9VlXQaoSYTxeEiHFWMHnfvCvImv0fn1pjRMsdkJGKGsoE58BZj2EQLm2rZt9iqmjIwogaiP3OqNF-BBGjxFdSxJQxPep761839fx6EOBghxfb8j-zXp4ZYJ7uucGtV51njqdD5_J22VHKQAKGmas4Zf-ae2DzTJs9PRXn7itMjM6jpp7iCxi14dtEKhsZ5QxW9mqHT_qRsUW2dPBFg5Sjsc-xbbgCBrOVyuWpqivFqj0Wy"/>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="pt-16 p-lg flex-1 overflow-y-auto max-w-[1440px] mx-auto w-full">
+<div class="mb-lg">
+<h2 class="font-h1 text-h1 text-on-surface mb-2">Exportar Dados</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Selecione as seções e o formato desejado para download do seu relatório.</p>
+</div>
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-lg">
+<!-- Export Options Column -->
+<div class="xl:col-span-2 flex flex-col gap-lg">
+<!-- Portfolio Card -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-lg flex flex-col gap-md">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<div>
+<h3 class="font-h3 text-h3 text-on-surface">Portfólio</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Histórico de transações, balanço atual e performance.</p>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 mt-2">
+<div class="flex flex-col gap-1 w-full max-w-[200px]">
+<label class="font-label text-label text-on-surface-variant uppercase">Formato</label>
+<select class="bg-surface border border-outline-variant rounded-lg px-3 py-2 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+<option>PDF Report</option>
+<option>CSV Data</option>
+<option>JSON Export</option>
+</select>
+</div>
+<div class="flex flex-col gap-1 w-full max-w-[200px]">
+<label class="font-label text-label text-on-surface-variant uppercase">Período</label>
+<select class="bg-surface border border-outline-variant rounded-lg px-3 py-2 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+<option>Últimos 30 dias</option>
+<option>Últimos 90 dias</option>
+<option>Ano atual (YTD)</option>
+<option>Todo o período</option>
+</select>
+</div>
+</div>
+<div class="flex justify-end mt-2 pt-4 border-t border-outline-variant/30">
+<button class="flex items-center gap-2 bg-primary text-on-primary px-4 py-2 rounded-lg font-label text-label hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+                                Exportar Portfólio
+                            </button>
+</div>
+</div>
+<!-- Favorites Card -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-lg flex flex-col gap-md">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="star">star</span>
+</div>
+<div>
+<h3 class="font-h3 text-h3 text-on-surface">Favoritos</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Lista de ativos monitorados e histórico de preços.</p>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 mt-2">
+<div class="flex flex-col gap-1 w-full max-w-[200px]">
+<label class="font-label text-label text-on-surface-variant uppercase">Formato</label>
+<select class="bg-surface border border-outline-variant rounded-lg px-3 py-2 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+<option>CSV Data</option>
+<option>PDF Report</option>
+<option>JSON Export</option>
+</select>
+</div>
+</div>
+<div class="flex justify-end mt-2 pt-4 border-t border-outline-variant/30">
+<button class="flex items-center gap-2 bg-transparent border border-outline-variant text-on-surface px-4 py-2 rounded-lg font-label text-label hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+                                Exportar Favoritos
+                            </button>
+</div>
+</div>
+<!-- Alerts Card -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-lg flex flex-col gap-md">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-error">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</div>
+<div>
+<h3 class="font-h3 text-h3 text-on-surface">Alertas</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Registro de notificações de preço e eventos de mercado.</p>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 mt-2">
+<div class="flex flex-col gap-1 w-full max-w-[200px]">
+<label class="font-label text-label text-on-surface-variant uppercase">Formato</label>
+<select class="bg-surface border border-outline-variant rounded-lg px-3 py-2 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+<option>CSV Data</option>
+<option>JSON Export</option>
+</select>
+</div>
+</div>
+<div class="flex justify-end mt-2 pt-4 border-t border-outline-variant/30">
+<button class="flex items-center gap-2 bg-transparent border border-outline-variant text-on-surface px-4 py-2 rounded-lg font-label text-label hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+                                Exportar Alertas
+                            </button>
+</div>
+</div>
+</div>
+<!-- Preview Column -->
+<div class="xl:col-span-1">
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-lg h-full sticky top-[88px] flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-h3 text-h3 text-on-surface">Preview do Relatório</h3>
+<span class="bg-surface-container-high text-on-surface-variant px-2 py-1 rounded text-[10px] font-label uppercase tracking-wider">Amostra</span>
+</div>
+<!-- Mockup Document -->
+<div class="flex-1 bg-surface border border-outline-variant/50 rounded-lg p-6 flex flex-col gap-4 relative overflow-hidden group">
+<!-- Watermark -->
+<div class="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none">
+<span class="material-symbols-outlined text-9xl" data-icon="analytics">analytics</span>
+</div>
+<div class="border-b border-outline-variant/50 pb-4 mb-2 flex justify-between items-start">
+<div>
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold text-xs mb-2">CM</div>
+<div class="h-4 bg-surface-container-highest rounded w-32 mb-1"></div>
+<div class="h-3 bg-surface-container-highest rounded w-24"></div>
+</div>
+<div class="text-right">
+<div class="h-3 bg-surface-container-highest rounded w-20 mb-1 ml-auto"></div>
+<div class="h-3 bg-surface-container-highest rounded w-28"></div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-4">
+<div class="bg-surface-container-lowest p-3 rounded border border-outline-variant/30">
+<div class="h-3 bg-surface-container-highest rounded w-16 mb-2"></div>
+<div class="h-5 bg-surface-container-highest rounded w-24"></div>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded border border-outline-variant/30">
+<div class="h-3 bg-surface-container-highest rounded w-16 mb-2"></div>
+<div class="h-5 bg-surface-container-highest rounded w-24"></div>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<div class="h-3 bg-surface-container-highest rounded w-40 mb-2"></div>
+<!-- Table Mockup rows -->
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/30">
+<div class="flex items-center gap-2">
+<div class="w-4 h-4 bg-surface-container-highest rounded-full"></div>
+<div class="h-3 bg-surface-container-highest rounded w-20"></div>
+</div>
+<div class="h-3 bg-surface-container-highest rounded w-16"></div>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/30">
+<div class="flex items-center gap-2">
+<div class="w-4 h-4 bg-surface-container-highest rounded-full"></div>
+<div class="h-3 bg-surface-container-highest rounded w-24"></div>
+</div>
+<div class="h-3 bg-surface-container-highest rounded w-12"></div>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/30">
+<div class="flex items-center gap-2">
+<div class="w-4 h-4 bg-surface-container-highest rounded-full"></div>
+<div class="h-3 bg-surface-container-highest rounded w-16"></div>
+</div>
+<div class="h-3 bg-surface-container-highest rounded w-20"></div>
+</div>
+</div>
+<!-- Overlay blur effect for lower part -->
+<div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-surface to-transparent"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

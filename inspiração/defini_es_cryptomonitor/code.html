@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Definições - CryptoMonitor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Work+Sans:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#1a1b22",
+                        "on-secondary-fixed-variant": "#454a00",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary": "#2f3300",
+                        "secondary-container": "#d7e404",
+                        "secondary": "#f5ff7d",
+                        "tertiary": "#f7bd3e",
+                        "surface": "#12131a",
+                        "surface-container-lowest": "#0d0e15",
+                        "secondary-fixed-dim": "#c3d000",
+                        "on-tertiary": "#402d00",
+                        "surface-tint": "#bdc2ff",
+                        "on-tertiary-fixed-variant": "#5d4200",
+                        "on-primary-container": "#101b8a",
+                        "surface-variant": "#33343c",
+                        "surface-container-high": "#292931",
+                        "tertiary-container": "#c08d00",
+                        "on-surface": "#e3e1ec",
+                        "inverse-on-surface": "#2f3038",
+                        "tertiary-fixed-dim": "#f7bd3e",
+                        "surface-dim": "#12131a",
+                        "on-primary-fixed-variant": "#2f3aa3",
+                        "on-primary": "#131e8c",
+                        "inverse-primary": "#4953bc",
+                        "on-tertiary-fixed": "#261900",
+                        "primary-fixed-dim": "#bdc2ff",
+                        "error": "#ffb4ab",
+                        "background": "#12131a",
+                        "on-surface-variant": "#c6c5d5",
+                        "on-error": "#690005",
+                        "on-tertiary-container": "#3e2b00",
+                        "on-primary-fixed": "#000767",
+                        "on-background": "#e3e1ec",
+                        "error-container": "#93000a",
+                        "tertiary-fixed": "#ffdea3",
+                        "surface-bright": "#383941",
+                        "primary": "#bdc2ff",
+                        "outline-variant": "#454653",
+                        "on-secondary-container": "#5d6400",
+                        "surface-container": "#1e1f26",
+                        "primary-fixed": "#e0e0ff",
+                        "primary-container": "#818cf8",
+                        "surface-container-highest": "#33343c",
+                        "outline": "#908f9e",
+                        "inverse-surface": "#e3e1ec",
+                        "secondary-fixed": "#dfed1a",
+                        "on-secondary-fixed": "#1b1d00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "xxl": "48px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "nav_width": "240px"
+                    },
+                    "fontFamily": {
+                        "data-table": ["Work Sans"],
+                        "h2": ["Inter"],
+                        "h1": ["Inter"],
+                        "h3": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    "fontSize": {
+                        "data-table": ["14px", { "lineHeight": "1", "letterSpacing": "-0.01em", "fontWeight": "450" }],
+                        "h2": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "h1": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "h3": ["18px", { "lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }],
+                        "label": ["12px", { "lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-sm text-body-sm min-h-screen">
+<!-- SideNavBar -->
+<nav class="bg-surface dark:bg-surface text-primary dark:text-primary font-label text-label w-nav_width h-screen fixed left-0 top-0 border-r border-outline-variant flex flex-col h-full py-lg px-md z-20">
+<div class="mb-xl">
+<h1 class="font-h3 text-h3 font-bold text-on-surface">CryptoMonitor</h1>
+<p class="text-on-surface-variant font-label text-label mt-xs">Fintech Intelligence</p>
+</div>
+<ul class="flex-1 space-y-sm">
+<li class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</li>
+<li class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span>Portfolio</span>
+</li>
+<li class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined" data-icon="star">star</span>
+<span>Favorites</span>
+</li>
+<li class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span>Alerts</span>
+</li>
+<li class="flex items-center gap-md py-sm px-md bg-surface-container-high text-on-surface border-l-2 border-primary rounded-lg ml-2 hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</li>
+<li class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+<span>Export</span>
+</li>
+</ul>
+<div class="mt-auto">
+<button class="w-full bg-primary-container text-on-primary-container py-sm rounded-lg font-label text-label hover:opacity-90 transition-opacity mb-md">Upgrade Plan</button>
+<div class="flex items-center gap-md py-sm px-md text-on-surface-variant cursor-pointer">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span>User Profile</span>
+</div>
+</div>
+</nav>
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface text-primary dark:text-primary font-body-sm text-body-sm fixed top-0 left-nav_width right-0 h-16 border-b border-outline-variant flex items-center justify-between px-lg h-16 w-full z-10 transition-all duration-150">
+<div class="flex-1 flex items-center">
+<!-- Search placeholder -->
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full bg-surface-container border border-outline-variant rounded-lg py-xs pl-[32px] pr-sm text-on-surface focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="dark_mode">dark_mode</span>
+</button>
+<button class="bg-primary text-on-primary px-md py-xs rounded-lg font-label text-label">Connect Wallet</button>
+<img alt="User Profile Picture" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A small circular avatar placeholder image showing a neutral, professional user portrait. The lighting is balanced and clean, typical of a professional corporate headshot. The background is subtle, ensuring the face is clearly visible, aligning with a modern dark-mode fintech interface aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAK03WC-wp1xODG6-qsAqKv2lKVif-k7Ad4ZZNscy7Ryb_sVE_LswfLNwGRMMRzivYkcRm4yG6fGudI4i5xhun5mTt4S_KgoZRfMtziD7AsODU2_HUuVs2BKL1Ip8MF9e2sz59EvcQSRzL9G63ZwNKZxNBVY5NOFb4xta0NjGjx1aPOHDsAWyTTA2iEkS5KTpLwcIAMGKPtde7sOIwGlYrLC2sguFi-yOf0__6V_YTDafTSiM8Eo7oA-f2lutBGjEkXRdVQzoJ8VdaV"/>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pl-nav_width pt-16 min-h-screen">
+<div class="max-w-[1440px] mx-auto p-lg">
+<div class="mb-lg">
+<h2 class="font-h2 text-h2 text-on-surface">Settings</h2>
+<p class="text-on-surface-variant mt-xs">Manage your account preferences and application settings.</p>
+</div>
+<div class="flex flex-col md:flex-row gap-lg">
+<!-- Internal Settings Nav -->
+<aside class="w-full md:w-64 shrink-0">
+<nav class="flex flex-col space-y-xs">
+<button class="flex items-center justify-between w-full text-left px-md py-sm bg-surface-container-high rounded-lg text-on-surface border border-outline-variant/20 shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
+<span class="font-label text-label">Profile</span>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="person">person</span>
+</button>
+<button class="flex items-center justify-between w-full text-left px-md py-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface rounded-lg transition-colors">
+<span class="font-label text-label">Appearance</span>
+<span class="material-symbols-outlined" data-icon="palette">palette</span>
+</button>
+<button class="flex items-center justify-between w-full text-left px-md py-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface rounded-lg transition-colors">
+<span class="font-label text-label">Notifications</span>
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
+</button>
+</nav>
+</aside>
+<!-- Profile Tab Content -->
+<div class="flex-1 space-y-lg">
+<!-- Avatar Section -->
+<section class="bg-surface-container rounded-lg border border-outline-variant/15 p-lg">
+<div class="flex items-center gap-lg">
+<div class="relative">
+<img alt="Avatar" class="w-20 h-20 rounded-full border-2 border-surface object-cover" data-alt="A medium-sized circular avatar image showing a professional, neutral-toned user portrait. The lighting is studio-quality and even, set against a dark, minimalist fintech background context. It serves as a visual anchor for user identity settings." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6VZRjDRlQrPGX-t5e8mMQdmPISYrfNbxNcvkZus0gWLIAA0pGjxD9B2sHXRLc_MGSyEONxptI2BhYBL9LzUw84GFNT0HPUMIM1I2oi3U_suT_7VPtereQ_mZMPdDJP4ExZ2MqY4hOAdzekWVJZ_lvpxSbPGydE2fVGma-wEVZLrA7YLODKVDz2fHF3rE6YlvsZHsysOQBbTLai-f0BmafjSV_JAaE3Heo7Mmut_vmbbRxZPYQmoZSoEI-UNzEceN2_2enlTGEuGNi"/>
+<button class="absolute bottom-0 right-0 bg-surface border border-outline-variant text-on-surface p-1 rounded-full shadow-sm hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[16px]" data-icon="edit">edit</span>
+</button>
+</div>
+<div>
+<h3 class="font-h3 text-h3 text-on-surface">Profile Picture</h3>
+<p class="text-on-surface-variant text-sm mt-1">Recommended size 256x256px. Max 2MB.</p>
+<div class="mt-sm flex gap-sm">
+<button class="bg-surface border border-outline-variant text-on-surface px-md py-xs rounded-lg font-label text-label hover:bg-surface-container-low transition-colors">Upload</button>
+<button class="text-error font-label text-label px-md py-xs hover:bg-error-container/10 rounded-lg transition-colors">Remove</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Personal Info Section -->
+<section class="bg-surface-container rounded-lg border border-outline-variant/15 p-lg">
+<h3 class="font-h3 text-h3 text-on-surface mb-md border-b border-outline-variant/20 pb-sm">Personal Information</h3>
+<div class="space-y-md">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div>
+<label class="block font-label text-label text-on-surface-variant mb-xs">Full Name</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-md py-sm text-on-surface-variant opacity-70 cursor-not-allowed font-body-sm text-body-sm focus:outline-none" readonly="" type="text" value="Alex Mitchell"/>
+</div>
+<div>
+<label class="block font-label text-label text-on-surface-variant mb-xs">Email Address</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-md py-sm text-on-surface-variant opacity-70 cursor-not-allowed font-body-sm text-body-sm focus:outline-none" readonly="" type="email" value="alex.mitchell@cryptomonitor.app"/>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]" data-icon="info">info</span>
+                                Please contact support to change your primary account details.
+                            </p>
+</div>
+</section>
+<!-- Security Section -->
+<section class="bg-surface-container rounded-lg border border-outline-variant/15 p-lg">
+<h3 class="font-h3 text-h3 text-on-surface mb-md border-b border-outline-variant/20 pb-sm">Security</h3>
+<div class="space-y-md">
+<div>
+<label class="block font-label text-label text-on-surface-variant mb-xs">Current Password</label>
+<input class="w-full max-w-md bg-surface border border-outline-variant rounded-lg px-md py-sm text-on-surface font-body-sm text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" placeholder="••••••••" type="password"/>
+</div>
+<div>
+<label class="block font-label text-label text-on-surface-variant mb-xs">New Password</label>
+<input class="w-full max-w-md bg-surface border border-outline-variant rounded-lg px-md py-sm text-on-surface font-body-sm text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Enter new password" type="password"/>
+</div>
+<div class="pt-sm">
+<button class="bg-primary text-on-primary px-lg py-sm rounded-lg font-label text-label hover:opacity-90 transition-opacity">Save Changes</button>
+</div>
+</div>
+</section>
+<!-- Danger Zone -->
+<section class="border border-error/30 rounded-lg p-lg relative overflow-hidden">
+<div class="absolute inset-0 bg-error/5 pointer-events-none"></div>
+<div class="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
+<div>
+<h3 class="font-h3 text-h3 text-error">Danger Zone</h3>
+<p class="text-on-surface-variant text-sm mt-1">Permanently delete your account and all associated data.</p>
+</div>
+<button class="bg-error/10 text-error border border-error/50 px-md py-sm rounded-lg font-label text-label hover:bg-error hover:text-on-error transition-colors whitespace-nowrap">Delete Account</button>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Recuperar Password - CryptoMonitor</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#2f3038",
+                        "tertiary-fixed-dim": "#f7bd3e",
+                        "surface-dim": "#12131a",
+                        "on-primary-fixed-variant": "#2f3aa3",
+                        "surface-container-high": "#292931",
+                        "tertiary-container": "#c08d00",
+                        "on-surface": "#e3e1ec",
+                        "on-tertiary-fixed-variant": "#5d4200",
+                        "on-primary-container": "#101b8a",
+                        "surface-variant": "#33343c",
+                        "surface-tint": "#bdc2ff",
+                        "tertiary": "#f7bd3e",
+                        "surface": "#12131a",
+                        "surface-container-lowest": "#0d0e15",
+                        "secondary-fixed-dim": "#c3d000",
+                        "on-tertiary": "#402d00",
+                        "secondary-container": "#d7e404",
+                        "secondary": "#f5ff7d",
+                        "on-secondary": "#2f3300",
+                        "surface-container-low": "#1a1b22",
+                        "on-secondary-fixed-variant": "#454a00",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed": "#dfed1a",
+                        "on-secondary-fixed": "#1b1d00",
+                        "surface-container-highest": "#33343c",
+                        "outline": "#908f9e",
+                        "inverse-surface": "#e3e1ec",
+                        "primary": "#bdc2ff",
+                        "outline-variant": "#454653",
+                        "on-secondary-container": "#5d6400",
+                        "surface-container": "#1e1f26",
+                        "primary-fixed": "#e0e0ff",
+                        "primary-container": "#818cf8",
+                        "on-primary-fixed": "#000767",
+                        "on-background": "#e3e1ec",
+                        "error-container": "#93000a",
+                        "tertiary-fixed": "#ffdea3",
+                        "surface-bright": "#383941",
+                        "background": "#12131a",
+                        "on-surface-variant": "#c6c5d5",
+                        "on-error": "#690005",
+                        "on-tertiary-container": "#3e2b00",
+                        "error": "#ffb4ab",
+                        "on-primary": "#131e8c",
+                        "inverse-primary": "#4953bc",
+                        "on-tertiary-fixed": "#261900",
+                        "primary-fixed-dim": "#bdc2ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "xxl": "48px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "nav_width": "240px"
+                    },
+                    "fontFamily": {
+                        "h3": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "h2": ["Inter"],
+                        "h1": ["Inter"],
+                        "data-table": ["Work Sans"],
+                        "label": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h3": ["18px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                        "h2": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "data-table": ["14px", {"lineHeight": "1", "letterSpacing": "-0.01em", "fontWeight": "450"}],
+                        "label": ["12px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex items-center justify-center p-md">
+<!-- Main Container -->
+<main class="w-full max-w-[400px]">
+<!-- Form Card -->
+<div class="bg-surface border border-outline-variant/20 rounded-xl p-xl shadow-sm flex flex-col items-center">
+<!-- Icon -->
+<div class="w-16 h-16 rounded-full bg-surface-container-high border border-outline-variant/30 flex items-center justify-center mb-lg">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 0;">forward_to_inbox</span>
+</div>
+<!-- Header -->
+<div class="text-center flex flex-col gap-sm mb-xl">
+<h1 class="font-h2 text-h2 text-on-surface">Recuperar Password</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Introduza o seu e-mail e enviaremos um link de recuperação.
+                </p>
+</div>
+<!-- Form -->
+<form class="w-full flex flex-col gap-lg" onsubmit="event.preventDefault();">
+<!-- Email Input -->
+<div class="flex flex-col gap-xs">
+<label class="font-label text-label text-on-surface-variant ml-xs" for="email">E-mail</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline text-[18px] pointer-events-none">mail</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/50 text-on-surface rounded-lg pl-xl pr-md py-sm font-body-sm focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all placeholder:text-outline" id="email" placeholder="Introduza o seu e-mail" required="" type="email"/>
+</div>
+</div>
+<!-- Submit Action -->
+<button class="w-full bg-primary text-on-primary hover:bg-primary-fixed transition-colors h-10 rounded-lg font-label text-label flex items-center justify-center gap-sm mt-sm" type="submit">
+                    Enviar link de recuperação
+                </button>
+</form>
+<!-- Back Link -->
+<a class="mt-xl flex items-center gap-xs font-label text-label text-on-surface-variant hover:text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined text-[16px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
+                Voltar ao login
+            </a>
+</div>
+</main>
+</body></html>

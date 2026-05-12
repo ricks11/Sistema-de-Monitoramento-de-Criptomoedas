@@ -4,13 +4,13 @@ namespace Controllers;
 
 use Core\BaseController;
 use Core\Middleware;
-use Services\AlertsReposithory;
+use Services\AlertsRepository;
 
 class AlertsController extends BaseController {
     private $repository;
 
     public function __construct() {
-        $this->repository = new AlertsReposithory();
+        $this->repository = new AlertsRepository();
     }
 
     public function index() {

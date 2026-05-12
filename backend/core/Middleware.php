@@ -19,6 +19,6 @@ class Middleware {
             }
         }
 
-        Responde::json(['error' => 'Unauthorized'], 401);
+        Response::json(['error' => 'Unauthorized'], 401);
     }
 }

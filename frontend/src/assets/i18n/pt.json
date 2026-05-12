@@ -1,0 +1,29 @@
+{
+  "APP_NAME": "Ricks Wallet",
+  "COMPANY_NAME": "Tavares Royale, Inc.",
+  "NAV": {
+    "DASHBOARD": "Dashboard",
+    "PORTFOLIO": "Portfólio",
+    "FAVORITES": "Favoritos",
+    "ALERTS": "Alertas"
+  },
+  "COMMON": {
+    "SEARCH": "Pesquisar...",
+    "SAVE": "Guardar",
+    "CANCEL": "Cancelar",
+    "DELETE": "Eliminar",
+    "EDIT": "Editar",
+    "ADD": "Adicionar"
+  },
+  "DASHBOARD": {
+    "TITLE": "Painel de Controlo",
+    "SUBTITLE": "Acompanhe o desempenho das suas criptomoedas em tempo real.",
+    "TOTAL_BALANCE": "Saldo Total",
+    "24H_CHANGE": "Alteração 24h",
+    "TOP_ASSETS": "Principais Ativos"
+  },
+  "FOOTER": {
+    "RIGHTS": "Todos os direitos reservados.",
+    "DEVELOPED_BY": "Desenvolvido por"
+  }
+}

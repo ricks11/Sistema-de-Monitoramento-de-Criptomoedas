@@ -9,7 +9,7 @@ class JWT {
         $header = json_encode(['typ' => 'JWT', 'alg' => 'HS256']);
         $base64UrlHeader = self::base64UrlEncode($header);
         $base64UrlPayload = self::base64UrlEncode(json_encode($payload));
-        $signature = hash_hmac('sha256', $base64UrlHeader . "." . $base64UrlPayload, Config::JWT_SECRET, true);
+        $signature = hash_hmac('sha256', $base64UrlHeader . "." . $base64UrlPayload, Config::jwtSecret(), true);
         $base64UrlSignature = self::base64UrlEncode($signature);
         return $base64UrlHeader . "." . $base64UrlPayload . "." . $base64UrlSignature;
     }
@@ -24,7 +24,7 @@ class JWT {
 
         $base64UrlHeader = $parts[0];
         $base64UrlPayload = $parts[1];
-        $signature = hash_hmac('sha256', $base64UrlHeader . "." . $base64UrlPayload, Config::JWT_SECRET, true);
+        $signature = hash_hmac('sha256', $base64UrlHeader . "." . $base64UrlPayload, Config::jwtSecret(), true);
         $base64UrlSignature = self::base64UrlEncode($signature);
 
         if ($base64UrlSignature !== $signatureProvided) return null;

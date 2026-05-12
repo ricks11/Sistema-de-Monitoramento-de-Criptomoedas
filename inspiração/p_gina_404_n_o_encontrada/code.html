@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Página Não Encontrada - CryptoMonitor</title>
+<!-- Google Fonts: Inter & Work Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#5d4200",
+                    "secondary-fixed": "#dfed1a",
+                    "surface-dim": "#12131a",
+                    "secondary-container": "#d7e404",
+                    "outline-variant": "#454653",
+                    "on-secondary-container": "#5d6400",
+                    "surface-container-lowest": "#0d0e15",
+                    "surface-container": "#1e1f26",
+                    "surface": "#12131a",
+                    "on-secondary-fixed": "#1b1d00",
+                    "on-primary-fixed": "#000767",
+                    "tertiary-fixed": "#ffdea3",
+                    "surface-container-high": "#292931",
+                    "primary-container": "#818cf8",
+                    "on-primary-fixed-variant": "#2f3aa3",
+                    "tertiary-fixed-dim": "#f7bd3e",
+                    "outline": "#908f9e",
+                    "surface-tint": "#bdc2ff",
+                    "on-surface": "#e3e1ec",
+                    "surface-container-highest": "#33343c",
+                    "secondary-fixed-dim": "#c3d000",
+                    "on-tertiary": "#402d00",
+                    "inverse-on-surface": "#2f3038",
+                    "on-secondary": "#2f3300",
+                    "surface-container-low": "#1a1b22",
+                    "tertiary": "#f7bd3e",
+                    "inverse-primary": "#4953bc",
+                    "on-error-container": "#ffdad6",
+                    "on-background": "#e3e1ec",
+                    "surface-variant": "#33343c",
+                    "on-secondary-fixed-variant": "#454a00",
+                    "primary-fixed-dim": "#bdc2ff",
+                    "on-error": "#690005",
+                    "inverse-surface": "#e3e1ec",
+                    "on-surface-variant": "#c6c5d5",
+                    "surface-bright": "#383941",
+                    "on-primary": "#131e8c",
+                    "error": "#ffb4ab",
+                    "secondary": "#f5ff7d",
+                    "background": "#12131a",
+                    "on-primary-container": "#101b8a",
+                    "error-container": "#93000a",
+                    "primary": "#bdc2ff",
+                    "on-tertiary-container": "#3e2b00",
+                    "on-tertiary-fixed": "#261900",
+                    "primary-fixed": "#e0e0ff",
+                    "tertiary-container": "#c08d00"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "xs": "4px",
+                    "nav_width": "240px",
+                    "lg": "24px",
+                    "base": "4px",
+                    "sm": "8px",
+                    "xl": "32px",
+                    "xxl": "48px"
+            },
+            "fontFamily": {
+                    "h3": ["Inter"],
+                    "data-table": ["workSans"],
+                    "body-lg": ["Inter"],
+                    "h2": ["Inter"],
+                    "h1": ["Inter"],
+                    "label": ["Inter"],
+                    "body-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "h3": ["18px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "600"}],
+                    "data-table": ["14px", {"lineHeight": "1", "letterSpacing": "-0.01em", "fontWeight": "450"}],
+                    "body-lg": ["16px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                    "h2": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "label": ["12px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex items-center justify-center p-lg font-body-lg antialiased">
+<!-- Main Content Canvas -->
+<main class="relative flex flex-col items-center text-center max-w-lg w-full">
+<!-- Graphic Error Element -->
+<div class="relative flex justify-center items-center mb-xl w-full h-48">
+<!-- Large 404 Text Graphic (Using SVG to comply with strict typography token rules while achieving custom sizing) -->
+<svg aria-hidden="true" class="absolute inset-0 w-full h-full text-primary opacity-20 fill-current pointer-events-none" viewbox="0 0 300 120">
+<text dominant-baseline="central" font-family="Inter, sans-serif" font-size="120" font-weight="900" letter-spacing="-5" text-anchor="middle" x="50%" y="50%">404</text>
+</svg>
+<!-- Broken Chart / Error Icon -->
+<div class="relative z-10 bg-surface border border-outline-variant rounded-full p-md shadow-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-size: 48px; font-variation-settings: 'FILL' 0;">broken_image</span>
+</div>
+</div>
+<!-- Typography -->
+<h1 class="font-h1 text-h1 text-on-surface mb-sm">Página não encontrada</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-xxl max-w-sm mx-auto">
+            A página que procura não existe ou foi movida.
+        </p>
+<!-- Actions -->
+<div class="flex flex-col sm:flex-row items-center gap-md w-full sm:w-auto">
+<button class="w-full sm:w-auto bg-primary text-on-primary font-label text-label px-lg py-3 rounded-lg flex items-center justify-center gap-sm hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-primary/50">
+<span class="material-symbols-outlined" style="font-size: 16px;">arrow_back</span>
+                Voltar ao Dashboard
+            </button>
+<a class="w-full sm:w-auto text-on-surface-variant hover:text-on-surface font-label text-label px-md py-3 rounded-lg transition-colors flex items-center justify-center" href="#">
+                Ir para o início
+            </a>
+</div>
+</main>
+</body></html>

@@ -4,7 +4,7 @@ namespace Core;
 
 abstract class BaseController {
     protected function response($data, $status = 200) {
-        return Responde::json($data, $status);
+        return Response::json($data, $status);
     }
 
     protected function getRequestBody() {

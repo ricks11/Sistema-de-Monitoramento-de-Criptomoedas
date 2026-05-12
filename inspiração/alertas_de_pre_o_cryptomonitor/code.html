@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CryptoMonitor - Alertas de Preço</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#bdc2ff",
+                        "on-error": "#690005",
+                        "inverse-surface": "#e3e1ec",
+                        "surface-tint": "#bdc2ff",
+                        "surface-bright": "#383941",
+                        "on-secondary-fixed": "#1b1d00",
+                        "secondary-fixed": "#dfed1a",
+                        "on-tertiary": "#402d00",
+                        "on-surface-variant": "#c6c5d5",
+                        "tertiary-fixed-dim": "#f7bd3e",
+                        "inverse-primary": "#4953bc",
+                        "on-primary-container": "#101b8a",
+                        "on-error-container": "#ffdad6",
+                        "surface-dim": "#12131a",
+                        "surface-container": "#1e1f26",
+                        "on-primary-fixed": "#000767",
+                        "primary": "#bdc2ff",
+                        "on-surface": "#e3e1ec",
+                        "primary-container": "#818cf8",
+                        "inverse-on-surface": "#2f3038",
+                        "surface-container-low": "#1a1b22",
+                        "secondary-container": "#d7e404",
+                        "secondary": "#f5ff7d",
+                        "on-secondary": "#2f3300",
+                        "tertiary-fixed": "#ffdea3",
+                        "on-background": "#e3e1ec",
+                        "on-primary": "#131e8c",
+                        "error-container": "#93000a",
+                        "tertiary-container": "#c08d00",
+                        "on-tertiary-fixed": "#261900",
+                        "background": "#12131a",
+                        "on-tertiary-container": "#3e2b00",
+                        "on-secondary-fixed-variant": "#454a00",
+                        "error": "#ffb4ab",
+                        "tertiary": "#f7bd3e",
+                        "secondary-fixed-dim": "#c3d000",
+                        "outline": "#908f9e",
+                        "on-tertiary-fixed-variant": "#5d4200",
+                        "primary-fixed": "#e0e0ff",
+                        "on-primary-fixed-variant": "#2f3aa3",
+                        "on-secondary-container": "#5d6400",
+                        "surface-variant": "#33343c",
+                        "surface-container-highest": "#33343c",
+                        "surface": "#12131a",
+                        "outline-variant": "#454653",
+                        "surface-container-high": "#292931",
+                        "surface-container-lowest": "#0d0e15"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "xxl": "48px",
+                        "nav_width": "240px",
+                        "base": "4px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "h2": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "data-table": ["workSans"],
+                        "h3": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label": ["Inter"],
+                        "h1": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h2": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }],
+                        "data-table": ["14px", { "lineHeight": "1", "letterSpacing": "-0.01em", "fontWeight": "450" }],
+                        "h3": ["18px", { "lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }],
+                        "label": ["12px", { "lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "h1": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface fixed top-0 left-nav_width right-0 h-16 border-b border-outline-variant flex items-center justify-between px-lg h-16 w-full z-30 transition-all duration-150">
+<div class="flex items-center">
+<!-- Search placeholder if 'on_left' -->
+<div class="flex items-center bg-surface-container-low border border-outline-variant rounded-lg px-sm py-xs">
+<span class="material-symbols-outlined text-on-surface-variant mr-xs">search</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Search...</span>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="font-label text-label bg-primary text-on-primary rounded-lg px-md py-sm hover:bg-primary-fixed-dim transition-colors">
+                Connect Wallet
+            </button>
+<div class="flex items-center gap-sm text-on-surface-variant">
+<button class="hover:text-on-surface transition-colors"><span class="material-symbols-outlined">help_outline</span></button>
+<button class="hover:text-on-surface transition-colors"><span class="material-symbols-outlined">dark_mode</span></button>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden">
+<!-- Avatar placeholder -->
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<nav class="bg-surface dark:bg-surface text-primary dark:text-primary font-label text-label w-nav_width h-screen fixed left-0 top-0 border-r border-outline-variant flex flex-col h-full py-lg px-md z-40">
+<!-- Brand -->
+<div class="mb-xl px-sm">
+<h1 class="font-h3 text-h3 font-bold text-on-surface">CryptoMonitor</h1>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Fintech Intelligence</span>
+</div>
+<!-- Navigation Links -->
+<ul class="flex-1 space-y-xs">
+<li>
+<a class="flex items-center gap-sm px-sm py-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-sm py-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span>Portfolio</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-sm py-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined">star</span>
+<span>Favorites</span>
+</a>
+</li>
+<!-- Active State -->
+<li>
+<a class="flex items-center gap-sm px-sm py-sm bg-surface-container-high text-on-surface border-l-2 border-primary rounded-lg ml-2 cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span>Alerts</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-sm py-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-sm py-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined">download</span>
+<span>Export</span>
+</a>
+</li>
+</ul>
+<!-- Footer Actions -->
+<div class="mt-auto space-y-sm">
+<button class="w-full font-label text-label border border-primary text-primary rounded-lg py-sm hover:bg-primary/10 transition-colors">
+                Upgrade Plan
+            </button>
+<a class="flex items-center gap-sm px-sm py-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-200 cursor-pointer active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span>User Profile</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="ml-nav_width pt-[80px] p-lg">
+<div class="max-w-5xl mx-auto">
+<!-- Page Header -->
+<div class="flex justify-between items-center mb-lg">
+<h2 class="font-h1 text-h1 text-on-background">Alertas de Preço</h2>
+<button class="flex items-center gap-xs font-label text-label bg-primary text-on-primary px-md py-sm rounded-lg hover:bg-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined" style="font-size: 16px;">add</span>
+                    Novo alerta
+                </button>
+</div>
+<!-- Filters -->
+<div class="flex gap-sm mb-xl">
+<button class="font-label text-label px-md py-xs rounded-full bg-surface-container-highest text-on-surface border border-transparent transition-colors">
+                    Todos
+                </button>
+<button class="font-label text-label px-md py-xs rounded-full bg-transparent text-on-surface-variant border border-outline-variant hover:border-outline hover:text-on-surface transition-colors">
+                    Ativos
+                </button>
+<button class="font-label text-label px-md py-xs rounded-full bg-transparent text-on-surface-variant border border-outline-variant hover:border-outline hover:text-on-surface transition-colors">
+                    Disparados
+                </button>
+</div>
+<!-- Alerts List -->
+<div class="flex flex-col gap-sm">
+<!-- Card: Active Alert (Above) -->
+<div class="bg-surface border border-outline-variant rounded-lg p-md flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<!-- Left: Asset -->
+<div class="flex items-center gap-md w-1/4">
+<div class="w-[32px] h-[32px] rounded-full bg-[#F7931A]/20 flex items-center justify-center text-[#F7931A] font-bold text-xs border border-[#F7931A]/30">
+                            ₿
+                        </div>
+<div>
+<div class="font-h3 text-h3 text-on-surface">BTC/USD</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Bitcoin</div>
+</div>
+</div>
+<!-- Center: Condition -->
+<div class="flex-1 flex items-center justify-center gap-sm">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary" style="font-size: 16px;">arrow_upward</span>
+                            Acima de
+                        </span>
+<span class="font-data-table text-data-table text-on-surface text-lg font-semibold">$ 70,000.00</span>
+</div>
+<!-- Right: Actions & Status -->
+<div class="flex items-center justify-end gap-md w-1/4">
+<span class="font-label text-label px-sm py-xs rounded-full bg-primary-container/20 text-primary-container border border-primary-container/30">
+                            Ativo
+                        </span>
+<div class="flex gap-xs text-on-surface-variant">
+<button class="p-xs hover:text-on-surface hover:bg-surface-container-highest rounded transition-colors"><span class="material-symbols-outlined" style="font-size: 20px;">edit</span></button>
+<button class="p-xs hover:text-error hover:bg-error-container/20 rounded transition-colors"><span class="material-symbols-outlined" style="font-size: 20px;">delete</span></button>
+</div>
+</div>
+</div>
+<!-- Card: Active Alert (Below) -->
+<div class="bg-surface border border-outline-variant rounded-lg p-md flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-md w-1/4">
+<div class="w-[32px] h-[32px] rounded-full bg-[#627EEA]/20 flex items-center justify-center text-[#627EEA] font-bold text-xs border border-[#627EEA]/30">
+                            Ξ
+                        </div>
+<div>
+<div class="font-h3 text-h3 text-on-surface">ETH/USD</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Ethereum</div>
+</div>
+</div>
+<div class="flex-1 flex items-center justify-center gap-sm">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-error" style="font-size: 16px;">arrow_downward</span>
+                            Abaixo de
+                        </span>
+<span class="font-data-table text-data-table text-on-surface text-lg font-semibold">$ 2,800.00</span>
+</div>
+<div class="flex items-center justify-end gap-md w-1/4">
+<span class="font-label text-label px-sm py-xs rounded-full bg-primary-container/20 text-primary-container border border-primary-container/30">
+                            Ativo
+                        </span>
+<div class="flex gap-xs text-on-surface-variant">
+<button class="p-xs hover:text-on-surface hover:bg-surface-container-highest rounded transition-colors"><span class="material-symbols-outlined" style="font-size: 20px;">edit</span></button>
+<button class="p-xs hover:text-error hover:bg-error-container/20 rounded transition-colors"><span class="material-symbols-outlined" style="font-size: 20px;">delete</span></button>
+</div>
+</div>
+</div>
+<!-- Card: Triggered Alert -->
+<div class="bg-tertiary-container/10 border border-tertiary-container/30 rounded-lg p-md flex items-center justify-between">
+<div class="flex items-center gap-md w-1/4">
+<div class="w-[32px] h-[32px] rounded-full bg-surface-container-high flex items-center justify-center text-on-surface font-bold text-xs border border-outline-variant">
+                            S
+                        </div>
+<div>
+<div class="font-h3 text-h3 text-on-surface">SOL/USD</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Solana</div>
+</div>
+</div>
+<div class="flex-1 flex flex-col items-center justify-center">
+<div class="flex items-center gap-sm">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-tertiary" style="font-size: 16px;">arrow_upward</span>
+                                Acima de
+                            </span>
+<span class="font-data-table text-data-table text-on-surface text-lg font-semibold line-through opacity-50">$ 150.00</span>
+</div>
+<span class="font-label text-label text-tertiary mt-xs">Disparado em 07/05 14:32</span>
+</div>
+<div class="flex items-center justify-end gap-md w-1/4">
+<span class="font-label text-label px-sm py-xs rounded-full bg-tertiary-container text-on-tertiary-container">
+                            Disparado
+                        </span>
+<div class="flex gap-xs text-on-surface-variant">
+<button class="p-xs hover:text-on-surface hover:bg-surface-container-highest rounded transition-colors"><span class="material-symbols-outlined" style="font-size: 20px;">edit</span></button>
+<button class="p-xs hover:text-error hover:bg-error-container/20 rounded transition-colors"><span class="material-symbols-outlined" style="font-size: 20px;">delete</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Modal Overlay: Novo alerta de preço -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm p-md">
+<div class="bg-surface border border-outline-variant rounded-xl w-full max-w-md shadow-2xl overflow-hidden flex flex-col">
+<!-- Modal Header -->
+<div class="px-lg py-md border-b border-outline-variant flex justify-between items-center bg-surface-container-lowest">
+<h3 class="font-h2 text-h2 text-on-surface">Novo alerta de preço</h3>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Modal Body -->
+<div class="p-lg flex flex-col gap-lg">
+<!-- Pair Selection -->
+<div>
+<label class="block font-label text-label text-on-surface-variant mb-sm">Ativo</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-size: 18px;">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg py-sm pl-xl pr-sm font-data-table text-data-table text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all" placeholder="Pesquisar par..." type="text" value="BTC/USD"/>
+</div>
+</div>
+<!-- Condition Toggle -->
+<div>
+<label class="block font-label text-label text-on-surface-variant mb-sm">Condição</label>
+<div class="flex bg-surface-container-low border border-outline-variant rounded-lg p-xs">
+<button class="flex-1 py-xs rounded-md bg-surface border border-outline-variant font-label text-label text-on-surface shadow-sm flex justify-center items-center gap-xs">
+                            Acima de <span class="material-symbols-outlined text-primary" style="font-size: 14px;">arrow_drop_up</span>
+</button>
+<button class="flex-1 py-xs rounded-md font-label text-label text-on-surface-variant hover:text-on-surface flex justify-center items-center gap-xs transition-colors">
+                            Abaixo de <span class="material-symbols-outlined text-error" style="font-size: 14px;">arrow_drop_down</span>
+</button>
+</div>
+</div>
+<!-- Price Input -->
+<div>
+<label class="block font-label text-label text-on-surface-variant mb-sm">Preço Alvo</label>
+<div class="relative">
+<span class="absolute left-sm top-1/2 -translate-y-1/2 font-data-table text-data-table text-on-surface-variant">$</span>
+<input class="w-full bg-surface border border-outline-variant rounded-lg py-sm pl-xl pr-sm font-data-table text-data-table text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all text-right" type="text" value="68,500.00"/>
+</div>
+<div class="flex justify-between mt-xs px-xs">
+<span class="font-label text-label text-on-surface-variant">Preço atual: $67,420.15</span>
+<span class="font-label text-label text-primary">+1.6%</span>
+</div>
+</div>
+<!-- Preview Notification -->
+<div class="bg-surface-container-highest border border-outline-variant rounded-lg p-md mt-sm">
+<span class="block font-label text-label text-on-surface-variant mb-xs">Preview da Notificação</span>
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-primary mt-xs">notifications_active</span>
+<div>
+<div class="font-h3 text-h3 text-on-surface text-sm">Alerta: BTC/USD</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">O preço ultrapassou $ 68,500.00</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="px-lg py-md border-t border-outline-variant flex justify-end gap-sm bg-surface-container-lowest">
+<button class="font-label text-label px-md py-sm rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container-highest transition-colors">
+                    Cancelar
+                </button>
+<button class="font-label text-label px-md py-sm rounded-lg bg-primary text-on-primary hover:bg-primary-fixed-dim transition-colors">
+                    Salvar Alerta
+                </button>
+</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-on-background font-body-lg min-h-screen;
+  }
+}
+
+@layer components {
+  .sparkline { 
+    @apply fill-none stroke-[2] stroke-linejoin-round stroke-linecap-round;
+    stroke: currentColor;
+  }
+  
+  .ticker-wrap { 
+    @apply w-full overflow-hidden bg-surface-container-low py-2 border-b border-outline-variant; 
+  }
+  
+  .ticker { 
+    @apply inline-flex whitespace-nowrap;
+    animation: ticker 30s linear infinite; 
+  }
+  
+  .ticker-item { 
+    @apply mr-8 font-data-table text-body-sm font-medium; 
+  }
+  
+  @keyframes ticker { 
+    0% { transform: translate3d(0, 0, 0); } 
+    100% { transform: translate3d(-50%, 0, 0); } 
+  }
+}

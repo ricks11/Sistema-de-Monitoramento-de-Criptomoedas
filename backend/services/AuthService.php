@@ -29,7 +29,7 @@ class AuthService {
             $payload = [
                 'user_id' => $user['id'],
                 'email' => $user['email'],
-                'exp' => time() + Config::JWT_EXPIRY
+                'exp' => time() + Config::jwtExpiry()
             ];
             return JWT::encode($payload);
         }

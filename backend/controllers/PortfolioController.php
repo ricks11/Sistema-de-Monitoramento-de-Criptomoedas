@@ -4,13 +4,13 @@ namespace Controllers;
 
 use Core\BaseController;
 use Core\Middleware;
-use Services\PortofolioRespository;
+use Services\PortfolioRepository;
 
 class PortfolioController extends BaseController {
     private $repository;
 
     public function __construct() {
-        $this->repository = new PortofolioRespository();
+        $this->repository = new PortfolioRepository();
     }
 
     public function index() {
@@ -36,5 +36,23 @@ class PortfolioController extends BaseController {
         }
 
         return $this->response(['error' => 'Failed to create portfolio'], 500);
+    }
+
+    public function export() {
+        $user = Middleware::auth();
+        $portfolios = $this->repository->getAllByUser($user['user_id']);
+        
+        header('Content-Type: text/csv');
+        header('Content-Disposition: attachment; filename="portfolio.csv"');
+        
+        $output = fopen('php://output', 'w');
+        fputcsv($output, ['ID', 'Nome', 'Data de Criação']);
+        
+        foreach ($portfolios as $portfolio) {
+            fputcsv($output, [$portfolio['id'], $portfolio['name'], $portfolio['created_at']]);
+        }
+        
+        fclose($output);
+        exit;
     }
 }
