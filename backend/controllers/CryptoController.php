@@ -4,33 +4,46 @@ namespace Controllers;
 
 use Core\BaseController;
 use Config\Config;
+use Helpers\Cache;
 
 class CryptoController extends BaseController {
     public function list() {
-        $url = Config::coingeckoApiBase() . "/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&sparkline=false";
-        $headers = ['Accept: application/json'];
-        $apiKey = Config::coingeckoApiKey();
-        if ($apiKey !== '') {
-            $headers[] = 'x_cg_demo_api_key: ' . $apiKey;
+        $cacheKey = 'crypto_list';
+        $cachedData = Cache::get($cacheKey);
+        if ($cachedData) {
+            return $this->response($cachedData);
         }
 
-        $ch = curl_init();
-        curl_setopt($ch, CURLOPT_URL, $url);
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-        curl_setopt($ch, CURLOPT_USERAGENT, 'CryptoMonitoringApp/1.0');
-        curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-        $response = curl_exec($ch);
-        curl_close($ch);
+        $url = Config::coingeckoApiBase() . "/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&sparkline=false";
+        $data = $this->fetchFromApi($url);
 
-        if (!$response) {
+        if (!$data) {
             return $this->response(['error' => 'Failed to fetch data from CoinGecko'], 500);
         }
 
-        return $this->response(json_decode($response, true));
+        Cache::set($cacheKey, $data, 300); // Cache for 5 minutes
+        return $this->response($data);
     }
 
     public function show($id) {
+        $cacheKey = "crypto_show_{$id}";
+        $cachedData = Cache::get($cacheKey);
+        if ($cachedData) {
+            return $this->response($cachedData);
+        }
+
         $url = Config::coingeckoApiBase() . "/coins/{$id}";
+        $data = $this->fetchFromApi($url);
+
+        if (!$data) {
+            return $this->response(['error' => 'Failed to fetch data from CoinGecko'], 500);
+        }
+
+        Cache::set($cacheKey, $data, 300); // Cache for 5 minutes
+        return $this->response($data);
+    }
+
+    private function fetchFromApi(string $url) {
         $headers = ['Accept: application/json'];
         $apiKey = Config::coingeckoApiKey();
         if ($apiKey !== '') {
@@ -43,12 +56,13 @@ class CryptoController extends BaseController {
         curl_setopt($ch, CURLOPT_USERAGENT, 'CryptoMonitoringApp/1.0');
         curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
         $response = curl_exec($ch);
+        $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         curl_close($ch);
 
-        if (!$response) {
-            return $this->response(['error' => 'Failed to fetch data from CoinGecko'], 500);
+        if ($status !== 200) {
+            return null;
         }
 
-        return $this->response(json_decode($response, true));
+        return json_decode($response, true);
     }
 }

@@ -90,4 +90,9 @@ class Config {
     public static function coingeckoApiKey(): string {
         return self::env('COINGECKO_API_KEY', '');
     }
+
+    public static function allowedOrigins(): array {
+        $origins = self::env('ALLOWED_ORIGINS', 'http://localhost:4200');
+        return array_map('trim', explode(',', $origins));
+    }
 }
