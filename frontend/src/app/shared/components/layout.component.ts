@@ -47,7 +47,7 @@ import { Component } from '@angular/core';
             </div>
             <div class="user-info">
               <span class="user-name">User Profile</span>
-              <span class="user-email">user@cryptomonitor.com</span>
+              <span class="user-email">user&#64;cryptomonitor.com</span>
             </div>
           </div>
         </div>

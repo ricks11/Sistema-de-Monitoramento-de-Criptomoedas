@@ -1,45 +1,11 @@
 <?php
 
-spl_autoload_register(function ($class) {
-    $class = str_replace('\\', DIRECTORY_SEPARATOR, $class);
-    $file = __DIR__ . DIRECTORY_SEPARATOR . $class . '.php';
-    if (file_exists($file)) {
-        require_once $file;
-    }
-});
+require_once __DIR__ . '/bootstrap.php';
 
 use Config\Config;
 use Core\Response;
 use Core\Router;
 use Core\Request;
-
-// Error Reporting based on Environment
-if (getenv('APP_ENV') === 'development') {
-    error_reporting(E_ALL);
-    ini_set('display_errors', 1);
-} else {
-    error_reporting(0);
-    ini_set('display_errors', 0);
-    ini_set('log_errors', 1);
-    ini_set('error_log', __DIR__ . '/storage/logs/error.log');
-}
-
-// Global Error Handling
-set_exception_handler(function ($exception) {
-    error_log($exception);
-    Response::json([
-        'status' => 'error',
-        'message' => 'Internal Server Error',
-        'debug' => (getenv('APP_ENV') === 'development') ? $exception->getMessage() : null
-    ], 500);
-});
-
-set_error_handler(function ($errno, $errstr, $errfile, $errline) {
-    if (!(error_reporting() & $errno)) {
-        return false;
-    }
-    throw new ErrorException($errstr, 0, $errno, $errfile, $errline);
-});
 
 // CORS Handling
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';

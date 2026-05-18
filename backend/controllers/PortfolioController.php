@@ -4,32 +4,39 @@ namespace Controllers;
 
 use Core\BaseController;
 use Core\Middleware;
-use Services\PortfolioRepository;
+use Services\PortfoliosService;
 
 class PortfolioController extends BaseController {
-    private $repository;
+    private $service;
 
     public function __construct() {
-        $this->repository = new PortfolioRepository();
+        $this->service = new PortfoliosService();
     }
 
     public function index() {
         $user = Middleware::auth();
-        $portfolios = $this->repository->getAllByUser($user['user_id']);
-        
-        foreach ($portfolios as &$portfolio) {
-            $portfolio['items'] = $this->repository->getItems($portfolio['id']);
-        }
-
-        return $this->response($portfolios);
+        $summary = $this->service->getPortfolioSummary($user['user_id']);
+        return $this->response($summary);
     }
 
     public function store() {
         $user = Middleware::auth();
         $body = $this->getRequestBody();
-        $name = $body['name'] ?? 'Meu Portfólio';
-
-        $success = $this->repository->create($user['user_id'], $name);
+        
+        if (isset($body['symbol'])) {
+            // Adicionar item ao portfólio
+            $success = $this->service->addAssetToPortfolio(
+                $user['user_id'],
+                $body['portfolio_id'],
+                $body['symbol'],
+                $body['amount'],
+                $body['buy_price']
+            );
+        } else {
+            // Criar novo portfólio
+            $repository = new \Services\PortfolioRepository();
+            $success = $repository->create($user['user_id'], $body['name'] ?? 'Novo Portfólio');
+        }
 
         if ($success) {
             return $this->response(['message' => 'Portfolio created successfully'], 201);

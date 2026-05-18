@@ -43,6 +43,26 @@ class CryptoController extends BaseController {
         return $this->response($data);
     }
 
+    public function getPrice(string $symbol) {
+        $cacheKey = "crypto_price_{$symbol}";
+        $cachedData = Cache::get($cacheKey);
+        if ($cachedData) {
+            return $cachedData;
+        }
+
+        // Buscar preço atual via API
+        $url = Config::coingeckoApiBase() . "/simple/price?ids={$symbol}&vs_currencies=usd";
+        $data = $this->fetchFromApi($url);
+
+        if ($data && isset($data[$symbol]['usd'])) {
+            $result = ['price' => $data[$symbol]['usd']];
+            Cache::set($cacheKey, $result, 60); // Cache por 1 minuto para alertas
+            return $result;
+        }
+
+        return null;
+    }
+
     private function fetchFromApi(string $url) {
         $headers = ['Accept: application/json'];
         $apiKey = Config::coingeckoApiKey();

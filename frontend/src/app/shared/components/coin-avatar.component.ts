@@ -35,7 +35,7 @@ export class CoinAvatarComponent {
   @Input() src: string = '';
   @Input() alt: string = '';
   @Input() symbol: string = '';
-  @Input() size: 24 | 40 | 64 = 40;
+  @Input() size: number = 40;
 
   showFallback = false;
 

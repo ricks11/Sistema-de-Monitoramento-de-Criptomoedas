@@ -91,6 +91,26 @@ class Config {
         return self::env('COINGECKO_API_KEY', '');
     }
 
+    public static function mailHost(): string {
+        return self::env('MAIL_HOST', 'smtp.gmail.com');
+    }
+
+    public static function mailPort(): int {
+        return (int) self::env('MAIL_PORT', '587');
+    }
+
+    public static function mailUser(): string {
+        return self::env('MAIL_USER', '');
+    }
+
+    public static function mailPass(): string {
+        return self::env('MAIL_PASS', '');
+    }
+
+    public static function mailFrom(): string {
+        return self::env('MAIL_FROM', '');
+    }
+
     public static function allowedOrigins(): array {
         $origins = self::env('ALLOWED_ORIGINS', 'http://localhost:4200');
         return array_map('trim', explode(',', $origins));

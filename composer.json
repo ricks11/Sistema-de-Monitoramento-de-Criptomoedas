@@ -1,0 +1,33 @@
+{
+    "name": "tavares-royale/ricks-wallet",
+    "description": "Sistema Premium de Monitoramento de Criptomoedas",
+    "type": "project",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Tavares Royale, Inc.",
+            "email": "support@sidsoairjet.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "phpmailer/phpmailer": "^6.8",
+        "vlucas/phpdotenv": "^5.5"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Config\\": "backend/config/",
+            "Controllers\\": "backend/controllers/",
+            "Core\\": "backend/core/",
+            "Helpers\\": "backend/helpers/",
+            "Services\\": "backend/services/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}
