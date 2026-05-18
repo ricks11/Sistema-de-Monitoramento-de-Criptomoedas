@@ -61,7 +61,7 @@ import { NotificationService } from '../../../core/services/notification.service
               <input type="checkbox" name="remember">
               <span>Manter conectado</span>
             </label>
-            <a href="#" class="forgot-link">Esqueceu a senha?</a>
+            <a [routerLink]="['/forgot-password']" class="forgot-link">Esqueceu a senha?</a>
           </div>
 
           <div class="actions">
@@ -82,7 +82,7 @@ import { NotificationService } from '../../../core/services/notification.service
         </form>
 
         <div class="login-footer">
-          <p>Não tem uma conta? <a href="#" class="text-accent">Registe-se agora</a></p>
+          <p>Não tem uma conta? <a [routerLink]="['/register']" class="text-accent">Registe-se agora</a></p>
         </div>
       </div>
     </div>

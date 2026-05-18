@@ -46,6 +46,14 @@ export class AuthService {
     return this.http.post(`${this.baseUrl}/register`, user);
   }
 
+  forgotPassword(email: string): Observable<any> {
+    return this.http.post(`${this.baseUrl}/forgot-password`, { email });
+  }
+
+  resetPassword(data: any): Observable<any> {
+    return this.http.post(`${this.baseUrl}/reset-password`, data);
+  }
+
   isLoggedIn(): boolean {
     return !!this.currentUserSubject.value;
   }

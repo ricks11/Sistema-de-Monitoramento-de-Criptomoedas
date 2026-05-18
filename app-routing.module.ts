@@ -6,10 +6,16 @@ import { FavoritesComponent } from './frontend/src/app/features/favorites/favori
 import { AlertsComponent } from './frontend/src/app/features/alerts/alerts.component';
 import { LayoutComponent } from './frontend/src/app/shared/components/layout.component';
 import { LoginComponent } from './frontend/src/app/modules/auth/login/login.component';
+import { RegisterComponent } from './frontend/src/app/modules/auth/register/register.component';
+import { ForgotPasswordComponent } from './frontend/src/app/modules/auth/forgot-password/forgot-password.component';
+import { ResetPasswordComponent } from './frontend/src/app/modules/auth/reset-password/reset-password.component';
 import { AuthGuard } from './frontend/src/app/core/auth/auth.guard';
 
 const routes: Routes = [
   { path: 'login', component: LoginComponent },
+  { path: 'register', component: RegisterComponent },
+  { path: 'forgot-password', component: ForgotPasswordComponent },
+  { path: 'reset-password', component: ResetPasswordComponent },
   {
     path: '',
     component: LayoutComponent,

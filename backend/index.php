@@ -32,6 +32,8 @@ $request = new Request();
 // Auth Routes
 $router->add('POST', '/api/login', 'AuthController@login');
 $router->add('POST', '/api/register', 'AuthController@register');
+$router->add('POST', '/api/forgot-password', 'AuthController@forgotPassword');
+$router->add('POST', '/api/reset-password', 'AuthController@resetPassword');
 
 // Crypto Routes
 $router->add('GET', '/api/crypto/list', 'CryptoController@list');

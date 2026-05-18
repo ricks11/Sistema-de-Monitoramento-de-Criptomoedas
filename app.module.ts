@@ -24,6 +24,9 @@ import { JwtInterceptor } from './frontend/src/app/core/interceptors/jwt.interce
 import { ErrorInterceptor } from './frontend/src/app/core/interceptors/error.interceptor';
 import { TranslatePipe } from './frontend/src/app/shared/pipes/translate.pipe';
 import { LoginComponent } from './frontend/src/app/modules/auth/login/login.component';
+import { RegisterComponent } from './frontend/src/app/modules/auth/register/register.component';
+import { ForgotPasswordComponent } from './frontend/src/app/modules/auth/forgot-password/forgot-password.component';
+import { ResetPasswordComponent } from './frontend/src/app/modules/auth/reset-password/reset-password.component';
 
 import { ToastContainerComponent } from './frontend/src/app/shared/components/toast-container.component';
 
@@ -44,6 +47,9 @@ import { ToastContainerComponent } from './frontend/src/app/shared/components/to
     FavoritesComponent,
     AlertsComponent,
     LoginComponent,
+    RegisterComponent,
+    ForgotPasswordComponent,
+    ResetPasswordComponent,
     TranslatePipe,
     CurrencyFormatPipe,
     ToastContainerComponent
